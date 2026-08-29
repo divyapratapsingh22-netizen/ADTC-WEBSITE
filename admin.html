@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Editor — Asha Devi Trilokchand Senior Secondary Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --navy:#14213D; --navy-deep:#0B152C; --maroon:#7A2131; --gold:#C79A3E; --cream:#FBF7EE; --ink:#2A2620; --ink-soft:#6B6558; --line:#E2D9C6; }
+  *{box-sizing:border-box;}
+  body{font-family:'Work Sans',sans-serif; background:var(--cream); color:var(--ink); margin:0;}
+  h1,h2,h3{font-family:'Fraunces',serif; color:var(--navy);}
+  header{background:var(--navy-deep); color:#fff; padding:20px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; position:sticky; top:0; z-index:20;}
+  header h1{color:#fff; font-size:1.15rem; margin:0;}
+  header p{margin:2px 0 0; font-size:.8rem; color:#c6cbdb;}
+  .actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .btn{border:none; cursor:pointer; padding:10px 18px; border-radius:3px; font-weight:600; font-size:.85rem;}
+  .btn-gold{background:var(--gold); color:var(--navy-deep);}
+  .btn-outline{background:transparent; border:1.5px solid #8892ab; color:#fff;}
+  input[type=file]{display:none;}
+  .wrap{max-width:920px; margin:0 auto; padding:30px 20px 100px;}
+  .notice{background:#fff3cd; border:1px solid #f0d78c; color:#6b5900; padding:14px 18px; border-radius:4px; font-size:.9rem; margin-bottom:26px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:6px; padding:26px; margin-bottom:22px;}
+  .card h2{font-size:1.15rem; margin:0 0 4px;}
+  .card .hint{color:var(--ink-soft); font-size:.83rem; margin-bottom:18px;}
+  label{display:block; font-size:.8rem; font-weight:600; color:var(--navy); margin:14px 0 5px;}
+  input[type=text], input[type=number], input[type=url], textarea, select{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:4px; font-family:inherit; font-size:.92rem; background:#fffdf9;
+  }
+  textarea{resize:vertical; min-height:70px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 20px;}
+  .repeat-item{border:1px dashed var(--line); border-radius:5px; padding:16px; margin-top:14px; position:relative; background:var(--cream);}
+  .remove-btn{position:absolute; top:10px; right:10px; background:var(--maroon); color:#fff; border:none; border-radius:3px; width:26px; height:26px; cursor:pointer; font-size:.9rem;}
+  .add-btn{margin-top:14px; background:var(--navy); color:#fff; border:none; padding:9px 16px; border-radius:4px; cursor:pointer; font-size:.85rem; font-weight:600;}
+  .add-btn:hover{background:var(--navy-deep);}
+  footer.done{text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:.85rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Website Content Editor</h1>
+    <p>Asha Devi Trilokchand Senior Secondary Academy — edit your site, no coding required</p>
+  </div>
+  <div class="actions">
+    <label class="btn btn-outline" for="fileLoad">Load content.js</label>
+    <input type="file" id="fileLoad" accept=".js">
+    <button class="btn btn-gold" id="downloadBtn">Download Updated content.js</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <b>How this works:</b> This page is a local, offline editor — it does not connect to the internet or save anything on its own.
+    Click <b>"Load content.js"</b> to open the file that came with your website, make your changes below, then click
+    <b>"Download Updated content.js"</b> and replace the old file on your website with the new one (see README.md for upload steps).
+    Since this is a free, static website with no server, there's no login system — anyone with the files can edit them, so keep them somewhere private until you publish.
+  </div>
+
+  <!-- School Identity -->
+  <div class="card">
+    <h2>School Identity</h2>
+    <div class="hint">Appears in the header, browser tab and footer.</div>
+    <div class="grid2">
+      <div><label>School Name (line 1)</label><input type="text" id="school_name"></div>
+      <div><label>School Name (line 2)</label><input type="text" id="school_nameLine2"></div>
+      <div><label>Short Name</label><input type="text" id="school_shortName"></div>
+      <div><label>Established</label><input type="text" id="school_established"></div>
+    </div>
+    <label>Tagline</label><input type="text" id="school_tagline">
+    <label>Affiliation Line</label><input type="text" id="school_affiliation">
+    <label>Logo Image (path in the images folder, or a web link)</label><input type="text" id="school_logo">
+  </div>
+
+  <!-- Contact -->
+  <div class="card">
+    <h2>Contact Details</h2>
+    <div class="grid2">
+      <div><label>Phone Number</label><input type="text" id="contact_phone"></div>
+      <div><label>Email Address</label><input type="text" id="contact_email"></div>
+    </div>
+    <label>Full Address</label><textarea id="contact_address"></textarea>
+    <label>Google Map Embed Link <span style="font-weight:400;">(Google Maps → Share → Embed a map → copy the URL inside src="...")</span></label>
+    <input type="text" id="contact_mapEmbedUrl">
+    <div class="grid2">
+      <div><label>Facebook URL</label><input type="text" id="contact_facebook"></div>
+      <div><label>Instagram URL</label><input type="text" id="contact_instagram"></div>
+      <div><label>YouTube URL</label><input type="text" id="contact_youtube"></div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="card">
+    <h2>Homepage Banner</h2>
+    <label>Main Heading</label><input type="text" id="hero_heading">
+    <label>Sub-text</label><textarea id="hero_subheading"></textarea>
+    <div class="grid2">
+      <div><label>Button 1 Text</label><input type="text" id="hero_primaryButtonText"></div>
+      <div><label>Button 2 Text</label><input type="text" id="hero_secondaryButtonText"></div>
+    </div>
+    <label>Banner Photos</label>
+    <div id="slidesList"></div>
+    <button class="add-btn" onclick="addRepeat('slidesList', slideTpl)">+ Add Photo</button>
+  </div>
+
+  <!-- Notices -->
+  <div class="card">
+    <h2>Notice Board</h2>
+    <div class="hint">The newest notice should be at the top.</div>
+    <div id="noticesList"></div>
+    <button class="add-btn" onclick="addRepeat('noticesList', noticeTpl, true)">+ Add Notice</button>
+  </div>
+
+  <!-- About -->
+  <div class="card">
+    <h2>About / Welcome Section</h2>
+    <label>Heading</label><input type="text" id="about_heading">
+    <label>Paragraph</label><textarea id="about_body" style="min-height:120px;"></textarea>
+  </div>
+
+  <!-- Leadership -->
+  <div class="card">
+    <h2>Principal &amp; Director's Messages</h2>
+    <div id="leadList"></div>
+    <button class="add-btn" onclick="addRepeat('leadList', leadTpl)">+ Add Message</button>
+  </div>
+
+  <!-- Mission -->
+  <div class="card">
+    <h2>Mission Statement Band</h2>
+    <div class="hint">The highlighted quote section shown after the Principal &amp; Director's messages.</div>
+    <label>Heading</label><input type="text" id="mission_heading">
+    <label>Highlighted Quote</label><textarea id="mission_quote"></textarea>
+    <label>Supporting Paragraph</label><textarea id="mission_body" style="min-height:100px;"></textarea>
+  </div>
+
+  <!-- Facilities -->
+  <div class="card">
+    <h2>Facility Cards ("Why Choose Us")</h2>
+    <div id="facList"></div>
+    <button class="add-btn" onclick="addRepeat('facList', facTpl)">+ Add Facility</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="card">
+    <h2>Achievement Numbers</h2>
+    <div id="statsList"></div>
+    <button class="add-btn" onclick="addRepeat('statsList', statTpl)">+ Add Number</button>
+  </div>
+
+  <!-- Gallery -->
+  <div class="card">
+    <h2>Photo Gallery</h2>
+    <div class="hint">Paste a direct image link (ending in .jpg/.png) for each photo.</div>
+    <div id="galList"></div>
+    <button class="add-btn" onclick="addRepeat('galList', galTpl)">+ Add Photo</button>
+  </div>
+
+  <!-- Admissions -->
+  <div class="card">
+    <h2>Admissions</h2>
+    <label>Heading</label><input type="text" id="adm_heading">
+    <label>Description</label><textarea id="adm_text"></textarea>
+    <label>Admission Steps (one per line)</label>
+    <textarea id="adm_steps" style="min-height:110px;"></textarea>
+    <label>Age Criteria (format: Class Name = Age, one per line)</label>
+    <textarea id="adm_age" style="min-height:100px;"></textarea>
+    <label>Admission Form Emails Go To</label>
+    <input type="text" id="adm_email">
+    <div class="hint" style="margin-top:6px;">This is the email address every admission enquiry form on the website is delivered to. The very first time someone submits the form after you change this, that inbox will get a one-time confirmation email from FormSubmit — it must be opened and confirmed before enquiries start arriving.</div>
+  </div>
+
+  <!-- Fee Structure -->
+  <div class="card">
+    <h2>Fee Structure</h2>
+    <label>Section Heading</label><input type="text" id="fee_heading">
+    <label>Note shown below the table</label><textarea id="fee_note"></textarea>
+    <div id="feeList"></div>
+    <button class="add-btn" onclick="addRepeat('feeList', feeTpl)">+ Add Fee Row</button>
+  </div>
+
+  <!-- School Documents -->
+  <div class="card">
+    <h2>School Documents</h2>
+    <div class="hint">Certificates shown in the "School Documents" section. Upload the PDF files into the "documents" folder on your website first, then reference them here as documents/filename.pdf</div>
+    <label>Section Heading</label><input type="text" id="doc_heading">
+    <label>Intro Text</label><textarea id="doc_text"></textarea>
+    <div id="docList"></div>
+    <button class="add-btn" onclick="addRepeat('docList', docTpl)">+ Add Document</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="card">
+    <h2>Footer</h2>
+    <label>Quick Links (format: Link Text = URL, one per line)</label>
+    <textarea id="footer_links" style="min-height:100px;"></textarea>
+    <label>Copyright Name</label><input type="text" id="footer_copyrightName">
+  </div>
+
+  <footer class="done">Done editing? Click <b>“Download Updated content.js”</b> at the top of the page.</footer>
+</div>
+
+<script>
+/* ---------------- default data (used if no file is loaded) ---------------- */
+const DEFAULT_CONTENT = {
+  "school": {
+    "name": "Asha Devi Trilokchand",
+    "nameLine2": "Senior Secondary Academy",
+    "shortName": "ADTC Academy",
+    "tagline": "Roshni ki har kiran, gyaan ka safar — A Ray of Hope, A Journey of Knowledge",
+    "affiliation": "Harganpur, Bijnor | CBSE Affiliation Applied | Classes Nursery to XII",
+    "established": "Established 2011",
+    "logo": "images/school-logo.jpg"
+  },
+  "contact": {
+    "phone": "+91-983788-2797",
+    "email": "brajpalsingh0107@gmail.com",
+    "address": "Harganpur, Bijnor, Uttar Pradesh - 246762",
+    "mapEmbedUrl": "https://www.bing.com/maps?q=Asha+devi+trilokchand+inter+college+Harganpur+Bijnor&ss=ypid.YNA45A976E2EF6331A&name=Asha+devi+trilokchand+inter+college+Harganpur+Bijnor&cp=29.523799896240234~78.42725372314453&lvl=15&ppois=29.523799896240234_78.42725372314453_Asha+devi+trilokchand+inter+college+Harganpur+Bijnor&style=r&trfc=&FORM=MPSRPL&mepi=0~~Embedded~LargeMapLink",
+    "facebook": "https://www.facebook.com/people/Asha-Devi-trilok-chand-inter-college-Harganpur-bijnor/100064970975607/#",
+    "instagram": "https://instagram.com",
+    "youtube": "https://youtube.com"
+  },
+  "hero": {
+    "heading": "Every Child Carries a Light Within.",
+    "subheading": "We simply help it shine. Nurturing curious minds from Nursery to Class XII with values, discipline and joy.",
+    "primaryButtonText": "Admissions Open 2026–27",
+    "primaryButtonLink": "#admissions",
+    "secondaryButtonText": "Download Application Form",
+    "secondaryButtonLink": "application-form.html",
+    "slides": [
+      {
+        "image": "images/campus-and-assembly.jpg",
+        "caption": "Our School Campus"
+      }
+    ]
+  },
+  "notices": [
+    {
+      "date": "20 Aug 2026",
+      "title": "Admission Open for Session 2026–27",
+      "link": "#"
+    }
+  ],
+  "about": {
+    "heading": "Welcome to Asha Devi Trilok Chand Senior Secondary School",
+    "body": "Founded in the belief that every child deserves a chance to dream...",
+    "readMoreLink": "#"
+  },
+  "leadership": [
+    {
+      "role": "Principal's Desk",
+      "name": "Dr. Brajpal Singh",
+      "message": "A school is not measured by the walls that hold it, but by the confidence it sends out into the world.",
+      "photo": "images/principal.jpeg"
+    },
+    {
+      "role": "Director's Desk",
+      "name": "Smt. Sunita Devi",
+      "message": "It is our privilege to nurture every child who walks through our gates. We remain committed to providing a safe campus, dedicated teachers and an environment where every student is encouraged to discover their own light.",
+      "photo": "images/director.jpeg"
+    }
+  ],
+  "mission": {
+    "heading": "Our Mission",
+    "quote": "We believe every child arrives carrying a spark — our work is to help them carry it into a flame of their own making.",
+    "body": "We look beyond the classroom to shape confident, capable young people."
+  },
+  "facilities": [
+    {
+      "title": "Smart Classrooms",
+      "icon": "smartboard",
+      "text": "Interactive digital boards make every lesson easier to understand."
+    },
+    {
+      "title": "Library & Reading Room",
+      "icon": "book",
+      "text": "A well-stocked library that encourages curiosity beyond the syllabus."
+    },
+    {
+      "title": "Science Laboratory",
+      "icon": "flask",
+      "text": "Hands-on experiments and practical demonstrations bring science to life."
+    },
+    {
+      "title": "Sports & Playground",
+      "icon": "ball",
+      "text": "Open grounds for daily play, PT and annual sports events."
+    },
+    {
+      "title": "Safe Campus",
+      "icon": "bus",
+      "text": "A building inspected and certified for structural, fire and water safety every year."
+    },
+    {
+      "title": "Co-curricular Activities",
+      "icon": "music",
+      "text": "Annual functions, competitions and cultural events that build confidence."
+    }
+  ],
+  "stats": [
+    { "number": 45, "label": "Dedicated Teachers" },
+    { "number": 15, "label": "Years of Service" },
+    { "number": 900, "label": "Happy Students" },
+    { "number": 13, "label": "Classes — Nursery to XII" }
+  ],
+  "gallery": [
+    {
+      "image": "images/annual-function-award.jpg",
+      "caption": "Annual Function — Proud Award Winners on Stage"
+    },
+    {
+      "image": "images/exhibition-corner.jpg",
+      "caption": "Chemistry Laboratory - Students engaged in practical science experiments"
+    },
+    {
+      "image": "images/classroom-achievement-certificates.jpg",
+      "caption": "Annual Result Distribution - The Director honoring our bright young achievers"
+    },
+    {
+      "image": "images/prize-distribution.jpg",
+      "caption": "Award Ceremony - Celebrating academic excellence and student achievements"
+    },
+    {
+      "image": "images/annual-day-welcome-address.jpg",
+      "caption": "School Events - The Principal addressing students and parents during the Annual Function"
+    }
+  ],
+  "admissions": {
+    "heading": "Admissions Open — Session 2026–27",
+    "text": "We welcome applications for Nursery through Class XI.",
+    "steps": [
+      "Fill the online admission enquiry form.",
+      "Submit the form with required documents."
+    ],
+    "ageCriteria": [
+      {
+        "className": "Nursery",
+        "age": "3+ years as on 31 March"
+      }
+    ],
+    "formRecipientEmail": "brajpalsingh0107@gmail.com"
+  },
+  "feeStructure": {
+    "heading": "Fee Structure — Session 2026–27",
+    "note": "After the due date of the fee installment, a late fine of ₹50/- will be charged for the next 15 days, ₹75/- after 15 days, and ₹100/- after 30 days.",
+    "columns": ["Class", "Registration Fee", "Tuition Fee (Monthly)", "Exam Fee (Twice a Year)", "Admission Charges", "Yearly Fee"],
+    "rows": [
+      {
+        "className": "Nursery",
+        "registrationFee": "500",
+        "tuitionFee": "1,350.00",
+        "examFee": "1,000",
+        "admissionCharges": "0.00",
+        "yearlyFee": "18,700"
+      }
+    ]
+  },
+  "documents": {
+    "heading": "School Documents & Certifications",
+    "text": "In the interest of complete transparency, copies of our key statutory certificates and government approvals are available below for parents to view or download.",
+    "items": [
+      {
+        "title": "Society Registration Certificate",
+        "issuer": "Registrar of Societies, Uttar Pradesh",
+        "meta": "Reg. No. 1432/2011-2012",
+        "file": "documents/Society-Registration-Certificate.pdf"
+      }
+    ]
+  },
+  "footer": {
+    "quickLinks": [
+      {
+        "text": "Fee Structure",
+        "link": "#fees"
+      }
+    ],
+    "copyrightName": "Asha Devi Trilok Chand Senior Secondary School"
+  }
+};
+
+let DATA = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+
+/* ---------------- repeat-row templates ---------------- */
+function slideTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <label>Image URL</label><input type="text" class="f-image" value="${esc(v.image)}">
+  <label>Caption</label><input type="text" class="f-caption" value="${esc(v.caption)}"></div>`; }
+
+function noticeTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <div class="grid2"><div><label>Date</label><input type="text" class="f-date" value="${esc(v.date)}"></div>
+  <div><label>Link (optional)</label><input type="text" class="f-link" value="${esc(v.link||'#')}"></div></div>
+  <label>Notice Title</label><input type="text" class="f-title" value="${esc(v.title)}"></div>`; }
+
+function leadTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <div class="grid2"><div><label>Role (e.g. Principal's Desk / Director's Desk)</label><input type="text" class="f-role" value="${esc(v.role)}"></div>
+  <div><label>Name</label><input type="text" class="f-name" value="${esc(v.name)}"></div></div>
+  <label>Photo (path in the images folder, e.g. images/principal.jpeg)</label><input type="text" class="f-photo" value="${esc(v.photo)}">
+  <label>Message</label><textarea class="f-message">${esc(v.message)}</textarea></div>`; }
+
+function facTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <div class="grid2"><div><label>Title</label><input type="text" class="f-title" value="${esc(v.title)}"></div>
+  <div><label>Icon</label><select class="f-icon">
+    ${['smartboard','book','flask','ball','bus','music'].map(i=>`<option value="${i}" ${v.icon===i?'selected':''}>${i}</option>`).join('')}
+  </select></div></div>
+  <label>Description</label><textarea class="f-text">${esc(v.text)}</textarea></div>`; }
+
+function statTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <div class="grid2"><div><label>Number</label><input type="number" class="f-number" value="${v.number??0}"></div>
+  <div><label>Label</label><input type="text" class="f-label" value="${esc(v.label)}"></div></div></div>`; }
+
+function galTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <label>Image URL</label><input type="text" class="f-image" value="${esc(v.image)}">
+  <label>Caption</label><input type="text" class="f-caption" value="${esc(v.caption)}"></div>`; }
+
+function feeTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <label>Class (e.g. "Nursery" or "I (First)")</label><input type="text" class="f-className" value="${esc(v.className)}">
+  <div class="grid2">
+    <div><label>Registration Fee</label><input type="text" class="f-registrationFee" value="${esc(v.registrationFee)}"></div>
+    <div><label>Tuition Fee (Monthly)</label><input type="text" class="f-tuitionFee" value="${esc(v.tuitionFee)}"></div>
+  </div>
+  <div class="grid2">
+    <div><label>Exam Fee (Twice a Year)</label><input type="text" class="f-examFee" value="${esc(v.examFee)}"></div>
+    <div><label>Admission Charges</label><input type="text" class="f-admissionCharges" value="${esc(v.admissionCharges)}"></div>
+  </div>
+  <label>Yearly Fee (Total)</label><input type="text" class="f-yearlyFee" value="${esc(v.yearlyFee)}"></div>`; }
+
+function docTpl(v={}){ return `<div class="repeat-item"><button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+  <label>Document Title</label><input type="text" class="f-title" value="${esc(v.title)}">
+  <div class="grid2">
+    <div><label>Issuing Authority</label><input type="text" class="f-issuer" value="${esc(v.issuer)}"></div>
+    <div><label>Reg. No. / Validity (short line)</label><input type="text" class="f-meta" value="${esc(v.meta)}"></div>
+  </div>
+  <label>PDF File Path (in the documents folder)</label><input type="text" class="f-file" value="${esc(v.file)}"></div>`; }
+
+function esc(s){ return (s===undefined||s===null) ? '' : String(s).replace(/"/g,'&quot;'); }
+
+function addRepeat(listId, tpl, prepend=false){
+  const el = document.getElementById(listId);
+  const div = document.createElement('div');
+  div.innerHTML = tpl();
+  if(prepend) el.prepend(div.firstElementChild); else el.appendChild(div.firstElementChild);
+}
+
+/* ---------------- populate form from DATA ---------------- */
+function populate(){
+  const S = DATA;
+  document.getElementById('school_name').value = S.school.name||'';
+  document.getElementById('school_nameLine2').value = S.school.nameLine2||'';
+  document.getElementById('school_shortName').value = S.school.shortName||'';
+  document.getElementById('school_established').value = S.school.established||'';
+  document.getElementById('school_tagline').value = S.school.tagline||'';
+  document.getElementById('school_affiliation').value = S.school.affiliation||'';
+  document.getElementById('school_logo').value = S.school.logo||'';
+
+  document.getElementById('contact_phone').value = S.contact.phone||'';
+  document.getElementById('contact_email').value = S.contact.email||'';
+  document.getElementById('contact_address').value = S.contact.address||'';
+  document.getElementById('contact_mapEmbedUrl').value = S.contact.mapEmbedUrl||'';
+  document.getElementById('contact_facebook').value = S.contact.facebook||'';
+  document.getElementById('contact_instagram').value = S.contact.instagram||'';
+  document.getElementById('contact_youtube').value = S.contact.youtube||'';
+
+  document.getElementById('hero_heading').value = S.hero.heading||'';
+  document.getElementById('hero_subheading').value = S.hero.subheading||'';
+  document.getElementById('hero_primaryButtonText').value = S.hero.primaryButtonText||'';
+  document.getElementById('hero_secondaryButtonText').value = S.hero.secondaryButtonText||'';
+  document.getElementById('slidesList').innerHTML = (S.hero.slides||[]).map(v=>slideTpl(v)).join('');
+
+  document.getElementById('noticesList').innerHTML = (S.notices||[]).map(v=>noticeTpl(v)).join('');
+
+  document.getElementById('about_heading').value = S.about.heading||'';
+  document.getElementById('about_body').value = S.about.body||'';
+
+  document.getElementById('leadList').innerHTML = (S.leadership||[]).map(v=>leadTpl(v)).join('');
+  document.getElementById('mission_heading').value = (S.mission&&S.mission.heading)||'';
+  document.getElementById('mission_quote').value = (S.mission&&S.mission.quote)||'';
+  document.getElementById('mission_body').value = (S.mission&&S.mission.body)||'';
+  document.getElementById('facList').innerHTML = (S.facilities||[]).map(v=>facTpl(v)).join('');
+  document.getElementById('statsList').innerHTML = (S.stats||[]).map(v=>statTpl(v)).join('');
+  document.getElementById('galList').innerHTML = (S.gallery||[]).map(v=>galTpl(v)).join('');
+
+  document.getElementById('adm_heading').value = S.admissions.heading||'';
+  document.getElementById('adm_text').value = S.admissions.text||'';
+  document.getElementById('adm_steps').value = (S.admissions.steps||[]).join('\n');
+  document.getElementById('adm_age').value = (S.admissions.ageCriteria||[]).map(a=>`${a.className} = ${a.age}`).join('\n');
+  document.getElementById('adm_email').value = S.admissions.formRecipientEmail||'';
+
+  document.getElementById('fee_heading').value = (S.feeStructure&&S.feeStructure.heading)||'';
+  document.getElementById('fee_note').value = (S.feeStructure&&S.feeStructure.note)||'';
+  document.getElementById('feeList').innerHTML = ((S.feeStructure&&S.feeStructure.rows)||[]).map(v=>feeTpl(v)).join('');
+
+  document.getElementById('doc_heading').value = (S.documents&&S.documents.heading)||'';
+  document.getElementById('doc_text').value = (S.documents&&S.documents.text)||'';
+  document.getElementById('docList').innerHTML = ((S.documents&&S.documents.items)||[]).map(v=>docTpl(v)).join('');
+
+  document.getElementById('footer_links').value = (S.footer.quickLinks||[]).map(l=>`${l.text} = ${l.link}`).join('\n');
+  document.getElementById('footer_copyrightName').value = S.footer.copyrightName||'';
+}
+populate();
+
+/* ---------------- collect form back into an object ---------------- */
+function collectRepeat(listId, fields){
+  return [...document.querySelectorAll('#'+listId+' .repeat-item')].map(item=>{
+    const obj = {};
+    fields.forEach(f=>{
+      const el = item.querySelector('.f-'+f);
+      obj[f] = el ? (el.type==='number' ? Number(el.value||0) : el.value) : '';
+    });
+    return obj;
+  });
+}
+
+function collect(){
+  return {
+    school:{
+      name: val('school_name'), nameLine2: val('school_nameLine2'), shortName: val('school_shortName'),
+      tagline: val('school_tagline'), affiliation: val('school_affiliation'), established: val('school_established'),
+      logo: val('school_logo')
+    },
+    contact:{
+      phone: val('contact_phone'), email: val('contact_email'), address: val('contact_address'),
+      mapEmbedUrl: val('contact_mapEmbedUrl'), facebook: val('contact_facebook'), instagram: val('contact_instagram'), youtube: val('contact_youtube')
+    },
+    hero:{
+      heading: val('hero_heading'), subheading: val('hero_subheading'),
+      primaryButtonText: val('hero_primaryButtonText'), primaryButtonLink: DATA.hero.primaryButtonLink||'#admissions',
+      secondaryButtonText: val('hero_secondaryButtonText'), secondaryButtonLink: DATA.hero.secondaryButtonLink||'#',
+      slides: collectRepeat('slidesList', ['image','caption'])
+    },
+    notices: collectRepeat('noticesList', ['date','title','link']),
+    about:{ heading: val('about_heading'), body: val('about_body'), readMoreLink: DATA.about.readMoreLink||'#' },
+    leadership: collectRepeat('leadList', ['role','name','photo','message']),
+    mission:{ heading: val('mission_heading'), quote: val('mission_quote'), body: val('mission_body') },
+    facilities: collectRepeat('facList', ['title','icon','text']),
+    stats: collectRepeat('statsList', ['number','label']),
+    gallery: collectRepeat('galList', ['image','caption']),
+    admissions:{
+      heading: val('adm_heading'), text: val('adm_text'),
+      steps: val('adm_steps').split('\n').map(s=>s.trim()).filter(Boolean),
+      ageCriteria: val('adm_age').split('\n').map(s=>s.trim()).filter(Boolean).map(line=>{
+        const [className, age] = line.split('=').map(s=>s.trim());
+        return { className: className||'', age: age||'' };
+      }),
+      formRecipientEmail: val('adm_email'),
+      applicationFormLink: DATA.admissions.applicationFormLink||'application-form.html'
+    },
+    feeStructure:{
+      heading: val('fee_heading'), note: val('fee_note'),
+      columns: (DATA.feeStructure&&DATA.feeStructure.columns) || ["Class","Registration Fee","Tuition Fee (Monthly)","Exam Fee (Twice a Year)","Admission Charges","Yearly Fee"],
+      rows: collectRepeat('feeList', ['className','registrationFee','tuitionFee','examFee','admissionCharges','yearlyFee'])
+    },
+    documents:{
+      heading: val('doc_heading'), text: val('doc_text'),
+      items: collectRepeat('docList', ['title','issuer','meta','file'])
+    },
+    footer:{
+      quickLinks: val('footer_links').split('\n').map(s=>s.trim()).filter(Boolean).map(line=>{
+        const [text, link] = line.split('=').map(s=>s.trim());
+        return { text: text||'', link: link||'#' };
+      }),
+      copyrightName: val('footer_copyrightName')
+    }
+  };
+}
+function val(id){ return document.getElementById(id).value; }
+
+/* ---------------- load file ---------------- */
+document.getElementById('fileLoad').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    try{
+      const text = evt.target.result;
+      const extracted = new Function(text + '\nreturn SCHOOL_CONTENT;')();
+      DATA = extracted;
+      populate();
+      alert('Content loaded! Make your edits below, then click "Download Updated content.js".');
+    }catch(err){
+      alert('Could not read that file. Please make sure you selected the content.js file from your website folder.\n\n'+err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* ---------------- download updated file ---------------- */
+document.getElementById('downloadBtn').addEventListener('click', function(){
+  const data = collect();
+  const header = `/* =====================================================================\n   ASHA DEVI TRILOKCHAND SENIOR SECONDARY ACADEMY — WEBSITE CONTENT\n   Generated by the Content Editor (admin.html) on ${new Date().toLocaleString()}\n   Replace the old content.js on your website with this file.\n   ===================================================================== */\n\n`;
+  const body = `const SCHOOL_CONTENT = ${JSON.stringify(data, null, 2)};\n`;
+  const blob = new Blob([header, body], {type:'text/javascript'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'content.js';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>

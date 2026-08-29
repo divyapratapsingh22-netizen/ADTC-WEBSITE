@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asha Devi Trilokchand Senior Secondary Academy</title>
+<meta name="description" content="Official website of Asha Devi Trilokchand Senior Secondary Academy, Harganpur, Bijnor — CBSE affiliation applied, Nursery to Class XII.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;
+    --navy-deep:#0B152C;
+    --maroon:#7A2131;
+    --gold:#C79A3E;
+    --gold-light:#E8C97A;
+    --cream:#FBF7EE;
+    --paper:#FFFFFF;
+    --ink:#2A2620;
+    --ink-soft:#6B6558;
+    --line:#E7DFCE;
+    --radius:6px;
+    --shadow:0 14px 40px -20px rgba(20,33,61,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    color:var(--navy);
+    font-weight:600;
+    line-height:1.15;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--maroon); font-weight:700; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold); display:inline-block;}
+  .section{padding:84px 0;}
+  .section-alt{background:var(--cream);}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.7rem, 3vw, 2.4rem); margin-top:10px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:13px 26px;
+    border-radius:2px; font-weight:600; font-size:0.92rem; cursor:pointer;
+    border:1.5px solid transparent; transition:all .2s ease; letter-spacing:.01em;
+  }
+  .btn-gold{background:var(--gold); color:var(--navy-deep); border-color:var(--gold);}
+  .btn-gold:hover{background:transparent; color:var(--gold-light); border-color:var(--gold-light);}
+  .btn-outline{border-color:rgba(255,255,255,.55); color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.12);}
+  .btn-navy{background:var(--navy); color:#fff;}
+  .btn-navy:hover{background:var(--navy-deep);}
+
+  /* ---------- Top bar ---------- */
+  .topbar{background:var(--navy-deep); color:#cfd6e6; font-size:0.82rem;}
+  .topbar .container{display:flex; justify-content:space-between; align-items:center; padding-top:8px; padding-bottom:8px; flex-wrap:wrap; gap:8px;}
+  .topbar-left{display:flex; gap:22px; flex-wrap:wrap;}
+  .topbar-left a{color:#cfd6e6;}
+  .topbar-left a:hover{color:var(--gold-light);}
+  .topbar-social{display:flex; gap:14px;}
+  .topbar-social a{color:#cfd6e6; opacity:.85;}
+  .topbar-social a:hover{opacity:1; color:var(--gold-light);}
+
+  /* ---------- Header / nav ---------- */
+  header.site-header{background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:100; box-shadow:0 2px 18px -14px rgba(0,0,0,.25);}
+  .header-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+  .brand{display:flex; align-items:center; gap:14px;}
+  .brand-name h1{font-size:1.28rem; letter-spacing:.01em;}
+  .brand-name p{font-size:0.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--maroon); font-weight:600; margin-top:2px;}
+  nav.mainnav{display:flex; gap:2px; align-items:center;}
+  nav.mainnav > ul{display:flex; list-style:none; gap:2px;}
+  nav.mainnav > ul > li{position:relative;}
+  nav.mainnav > ul > li > a{
+    display:block; padding:14px 15px; font-weight:600; font-size:0.86rem; color:var(--navy);
+    letter-spacing:.01em; border-bottom:2px solid transparent;
+  }
+  nav.mainnav > ul > li:hover > a{color:var(--maroon); border-bottom-color:var(--gold);}
+  .dropdown{
+    position:absolute; top:100%; left:0; background:#fff; min-width:240px;
+    box-shadow:var(--shadow); border-top:2px solid var(--gold); padding:8px 0;
+    opacity:0; visibility:hidden; transform:translateY(6px); transition:all .18s ease;
+  }
+  nav.mainnav li:hover .dropdown{opacity:1; visibility:visible; transform:translateY(0);}
+  .dropdown a{display:block; padding:10px 20px; font-size:0.85rem; color:var(--ink);}
+  .dropdown a:hover{background:var(--cream); color:var(--maroon);}
+  .navcta{display:flex; align-items:center; gap:14px;}
+  .hamburger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px;}
+  .hamburger span{width:24px; height:2px; background:var(--navy); display:block;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; height:min(84vh, 640px); min-height:440px; overflow:hidden; background:var(--navy-deep);}
+  .hero-slide{position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease;}
+  .hero-slide.active{opacity:1;}
+  .hero-slide img{width:100%; height:100%; object-fit:cover;}
+  .hero-slide::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(11,21,44,.88) 10%, rgba(11,21,44,.42) 55%, rgba(11,21,44,.55) 100%);}
+  .hero-content{position:absolute; inset:0; display:flex; align-items:center; z-index:5;}
+  .hero-content .container{max-width:640px;}
+  .hero-eyebrow{color:var(--gold-light); font-weight:700; letter-spacing:.2em; text-transform:uppercase; font-size:0.75rem; display:flex; gap:10px; align-items:center;}
+  .hero-eyebrow svg{width:16px; height:16px;}
+  .hero h2{color:#fff; font-size:clamp(2.1rem, 4.4vw, 3.4rem); margin-top:16px; font-weight:600;}
+  .hero p{color:#dbe0ea; font-size:1.05rem; margin-top:18px; max-width:520px;}
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .hero-dots{position:absolute; bottom:26px; left:0; right:0; display:flex; justify-content:center; gap:8px; z-index:6;}
+  .hero-dots button{width:26px; height:3px; background:rgba(255,255,255,.4); border:none; cursor:pointer;}
+  .hero-dots button.active{background:var(--gold);}
+
+  /* ---------- Notice marquee ---------- */
+  .notice-strip{background:var(--maroon); color:#fff; display:flex; align-items:stretch;}
+  .notice-tag{background:var(--navy-deep); padding:12px 20px; font-weight:700; font-size:0.78rem; letter-spacing:.1em; text-transform:uppercase; display:flex; align-items:center; gap:8px; flex-shrink:0;}
+  .notice-track-wrap{overflow:hidden; flex:1; display:flex; align-items:center;}
+  .notice-track{display:flex; gap:60px; white-space:nowrap; animation:scrollnotice 32s linear infinite; padding:12px 0;}
+  .notice-track a{color:#fff; font-size:0.88rem;}
+  .notice-track a b{color:var(--gold-light); margin-right:8px; font-weight:600;}
+  @keyframes scrollnotice{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- Welcome / About ---------- */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
+  .about-grid p{color:var(--ink-soft); margin-top:16px; font-size:1rem;}
+  .crest-frame{position:relative; padding:26px;}
+  .crest-frame::before{content:""; position:absolute; inset:0; border:1.5px solid var(--gold); border-radius:var(--radius); transform:translate(14px,14px);}
+  .crest-frame img{position:relative; border-radius:var(--radius); box-shadow:var(--shadow);}
+
+  /* ---------- Leadership ---------- */
+  .lead-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .lead-card{background:var(--navy); color:#e9ecf4; border-radius:var(--radius); padding:34px; position:relative; overflow:hidden;}
+  .lead-card::before{content:"“"; position:absolute; top:-6px; right:20px; font-family:'Fraunces',serif; font-size:7rem; color:rgba(255,255,255,.06);}
+  .lead-card-top{display:flex; align-items:center; gap:16px;}
+  .lead-photo{width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); flex-shrink:0;}
+  .lead-card h4{color:var(--gold-light); font-family:'Work Sans',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:0.76rem; font-weight:700;}
+  .lead-card p.msg{margin-top:16px; font-family:'Fraunces',serif; font-size:1.1rem; font-style:italic; color:#f2f3f8;}
+  .lead-card p.name{margin-top:18px; font-weight:600; color:#fff; font-size:0.92rem;}
+
+  /* ---------- Mission band ---------- */
+  .mission-band{background:var(--navy); position:relative; overflow:hidden; padding:64px 0;}
+  .mission-band::before{content:"“"; position:absolute; top:-40px; left:50%; transform:translateX(-50%); font-family:'Fraunces',serif; font-size:14rem; color:rgba(255,255,255,.05); line-height:1;}
+  .mission-inner{text-align:center; max-width:760px; position:relative;}
+  .mission-quote{font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.25rem,2.6vw,1.7rem); color:#fff; margin-top:16px; line-height:1.5;}
+  .mission-body{color:#c6cbdb; margin-top:22px; font-size:0.96rem; line-height:1.8;}
+
+  /* ---------- Facilities ---------- */
+  .fac-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;}
+  .fac-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:30px 26px; transition:transform .2s ease, box-shadow .2s ease;}
+  .fac-card:hover{transform:translateY(-5px); box-shadow:var(--shadow); border-color:transparent;}
+  .fac-icon{width:46px; height:46px; border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center; margin-bottom:18px; color:var(--maroon);}
+  .fac-card h3{font-size:1.12rem;}
+  .fac-card p{color:var(--ink-soft); font-size:0.92rem; margin-top:10px;}
+
+  /* ---------- Stats ---------- */
+  .stats-band{background:var(--navy-deep); color:#fff; position:relative;}
+  .stats-band::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 15% 20%, rgba(199,154,62,.14), transparent 45%);}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; position:relative;}
+  .stat{text-align:center; padding:26px 10px; border-left:1px solid rgba(255,255,255,.12);}
+  .stat:first-child{border-left:none;}
+  .stat .num{font-family:'Fraunces',serif; font-size:2.6rem; color:var(--gold-light); font-weight:600;}
+  .stat .lbl{margin-top:6px; font-size:0.85rem; letter-spacing:.04em; color:#c6cbdb;}
+
+  /* ---------- Gallery ---------- */
+  .gal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .gal-item{position:relative; overflow:hidden; border-radius:4px; aspect-ratio:4/3;}
+  .gal-item img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease;}
+  .gal-item:hover img{transform:scale(1.08);}
+  .gal-cap{position:absolute; left:0; right:0; bottom:0; padding:14px; background:linear-gradient(0deg, rgba(11,21,44,.85), transparent); color:#fff; font-size:0.85rem; font-weight:600;}
+
+  /* ---------- Admissions ---------- */
+  .adm-wrap{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .adm-steps{counter-reset:step;}
+  .adm-step{display:flex; gap:16px; margin-bottom:22px;}
+  .adm-step .n{counter-increment:step; font-family:'Fraunces',serif; font-weight:700; color:var(--gold); font-size:1.3rem; flex-shrink:0; width:32px;}
+  .adm-step .n::before{content: counter(step, decimal-leading-zero);}
+  .age-table{width:100%; border-collapse:collapse; margin-top:20px; font-size:0.92rem;}
+  .age-table th, .age-table td{padding:12px 14px; border-bottom:1px solid var(--line); text-align:left;}
+  .age-table th{color:var(--navy); font-family:'Fraunces',serif;}
+  .fee-table{background:#fff; box-shadow:var(--shadow); border-radius:var(--radius); overflow:hidden;}
+  .fee-table thead tr{background:var(--navy);}
+  .fee-table th{color:#fff; font-family:'Work Sans',sans-serif; font-weight:600; font-size:0.8rem; text-transform:uppercase; letter-spacing:.04em; border-bottom:none; white-space:nowrap;}
+  .fee-table tbody tr:nth-child(even){background:var(--cream);}
+  .fee-table tbody tr:hover{background:#f2e8d0;}
+  .fee-table td{white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .fee-table td:first-child, .fee-table th:first-child{font-weight:600; color:var(--navy); white-space:normal;}
+  .fee-note{color:var(--ink-soft); font-size:0.88rem; margin-top:18px; padding:16px 20px; background:var(--cream); border-left:3px solid var(--gold); border-radius:2px; line-height:1.7;}
+
+  /* ---------- School Documents ---------- */
+  .doc-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  .doc-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px; display:flex; gap:18px; align-items:flex-start; transition:transform .2s ease, box-shadow .2s ease;}
+  .doc-card:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:transparent;}
+  .doc-icon{width:46px; height:46px; border-radius:50%; background:var(--cream); color:var(--maroon); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.3rem;}
+  .doc-card h3{font-size:1.02rem; margin-bottom:4px;}
+  .doc-card .doc-issuer{color:var(--ink-soft); font-size:0.85rem;}
+  .doc-card .doc-meta{color:var(--maroon); font-size:0.78rem; font-weight:600; margin-top:6px; letter-spacing:.01em;}
+  .doc-card .doc-link{display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:0.84rem; font-weight:700; color:var(--navy); border-bottom:1.5px solid var(--gold);}
+  .doc-card .doc-link:hover{color:var(--maroon);}
+  @media (max-width:700px){ .doc-grid{grid-template-columns:1fr;} .doc-card{padding:20px;} }
+
+  /* ---------- Admission form ---------- */
+  .adm-form{background:#fff; border:1px solid var(--line); border-radius:6px; padding:36px; margin-top:36px; box-shadow:var(--shadow);}
+  .adm-form label{display:block; font-size:.82rem; font-weight:600; color:var(--navy); margin:16px 0 6px;}
+  .adm-form input[type=text], .adm-form input[type=tel], .adm-form input[type=email], .adm-form select, .adm-form textarea{
+    width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:4px; font-family:inherit; font-size:.94rem; background:var(--cream);
+  }
+  .adm-form textarea{min-height:80px; resize:vertical;}
+  .adm-form .form-row.two{display:grid; grid-template-columns:1fr 1fr; gap:0 18px;}
+  @media (max-width:600px){ .adm-form .form-row.two{grid-template-columns:1fr;} .adm-form{padding:24px;} }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{background:var(--maroon); color:#fff; text-align:center; padding:64px 24px;}
+  .cta-band h2{color:#fff; font-size:clamp(1.5rem,3vw,2rem);}
+  .cta-band p{color:#f1d9dd; margin:14px auto 26px; max-width:520px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-deep); color:#c6cbdb;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.3fr; gap:40px; padding:64px 0 40px;}
+  footer h4{color:#fff; font-family:'Work Sans',sans-serif; font-size:0.85rem; text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px;}
+  footer p, footer li{font-size:0.9rem; line-height:1.9;}
+  footer ul{list-style:none;}
+  footer a{color:#c6cbdb;}
+  footer a:hover{color:var(--gold-light);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1); padding:18px 0; font-size:0.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+  .map-frame{border-radius:4px; overflow:hidden; border:1px solid rgba(255,255,255,.1); margin-top:10px;}
+  .map-frame iframe{width:100%; height:160px; border:0; filter:grayscale(.3) contrast(1.05);}
+
+  @media (max-width: 980px){
+    .about-grid, .adm-wrap{grid-template-columns:1fr;}
+    .fac-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .gal-grid{grid-template-columns:repeat(2,1fr);}
+    .lead-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width: 760px){
+    nav.mainnav{position:fixed; top:0; right:-100%; width:82%; max-width:340px; height:100vh; background:#fff; flex-direction:column; padding:90px 0 20px; transition:right .3s ease; overflow-y:auto; box-shadow:-10px 0 30px rgba(0,0,0,.15);}
+    nav.mainnav.open{right:0;}
+    nav.mainnav > ul{flex-direction:column; width:100%;}
+    nav.mainnav > ul > li > a{padding:14px 26px; border-bottom:1px solid var(--line);}
+    .dropdown{position:static; opacity:1; visibility:visible; transform:none; box-shadow:none; display:none; border-top:none; background:var(--cream); padding-left:10px;}
+    nav.mainnav li.open .dropdown{display:block;}
+    .hamburger{display:flex;}
+    .fac-grid{grid-template-columns:1fr;}
+    .gal-grid{grid-template-columns:1fr 1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .section{padding:56px 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <a id="topPhone" href="tel:">📞 <span></span></a>
+      <a id="topEmail" href="mailto:">✉️ <span></span></a>
+    </div>
+    <div class="topbar-social" id="topSocial"></div>
+  </div>
+</div>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <img src="images/school-logo.jpg" alt="Asha Devi Trilokchand Senior Secondary Academy crest" id="brandLogo" style="width:52px; height:52px; object-fit:contain;">
+      <div class="brand-name">
+        <h1 id="brandName">School Name</h1>
+        <p id="brandAffil">Affiliation</p>
+      </div>
+    </div>
+    <nav class="mainnav" id="mainnav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us <span style="font-size:.7em">▾</span></a>
+          <div class="dropdown">
+            <a href="#about">Our Story</a>
+            <a href="#leadership">Principal &amp; Director's Message</a>
+            <a href="#" data-notice="Vision &amp; Mission section coming soon.">Vision &amp; Mission</a>
+            <a href="#documents">School Documents</a>
+          </div>
+        </li>
+        <li><a href="#admissions">Admissions <span style="font-size:.7em">▾</span></a>
+          <div class="dropdown">
+            <a href="#admissions">Admission Process</a>
+            <a href="#admission-form">Apply Online</a>
+            <a href="#fees">Fee Structure</a>
+            <a href="application-form.html" target="_blank" rel="noopener" id="navAppFormLink">Application Form (Print)</a>
+          </div>
+        </li>
+        <li><a href="#facilities">Academics <span style="font-size:.7em">▾</span></a>
+          <div class="dropdown">
+            <a href="#facilities">Facilities</a>
+            <a href="#" data-notice="Add your curriculum details here.">Curriculum</a>
+            <a href="#" data-notice="Upload class-wise syllabus PDFs here.">Syllabus</a>
+          </div>
+        </li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#notices">Notice Board</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div class="navcta">
+      <a href="#admissions" class="btn btn-navy" style="display:none" id="headerCta">Apply Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div id="heroSlides"></div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 7 8 11a4 4 0 008 0c0-4-4-9-4-9z" fill="#E8C97A"/><path d="M6 22c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="#E8C97A" stroke-width="1.5"/></svg>
+        <span id="heroTagline"></span>
+      </div>
+      <h2 id="heroHeading"></h2>
+      <p id="heroSub"></p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" id="heroBtn1" href="#admissions"></a>
+        <a class="btn btn-outline" id="heroBtn2" href="#"></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ============ NOTICE STRIP ============ -->
+<div class="notice-strip" id="notices">
+  <div class="notice-tag">📢 Notice Board</div>
+  <div class="notice-track-wrap"><div class="notice-track" id="noticeTrack"></div></div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow">About the School</div>
+      <h2 id="aboutHeading"></h2>
+      <p id="aboutBody"></p>
+      <a href="#leadership" class="btn btn-navy" style="margin-top:26px;">Read Principal's Message</a>
+    </div>
+    <div class="crest-frame">
+      <img src="images/school-gate.jpg" alt="Main gate of Asha Devi Trilokchand Senior Secondary Academy, Harganpur">
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADERSHIP ============ -->
+<section class="section section-alt" id="leadership">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">In Their Words</div>
+      <h2>Messages from Our Leadership</h2>
+    </div>
+    <div class="lead-grid" id="leadGrid"></div>
+  </div>
+</section>
+
+<!-- ============ MISSION QUOTE BAND ============ -->
+<section class="mission-band">
+  <div class="container mission-inner">
+    <div class="eyebrow" style="color:var(--gold-light);" id="missionHeading"></div>
+    <p class="mission-quote" id="missionQuote"></p>
+    <p class="mission-body" id="missionBody"></p>
+  </div>
+</section>
+
+<!-- ============ FACILITIES ============ -->
+<section class="section" id="facilities">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2>Everything a Growing Mind Needs</h2>
+    </div>
+    <div class="fac-grid" id="facGrid"></div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-band section">
+  <div class="container">
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Life at School</div>
+      <h2>Glimpses from Our Gallery</h2>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ADMISSIONS ============ -->
+<section class="section section-alt" id="admissions">
+  <div class="container adm-wrap">
+    <div>
+      <div class="eyebrow">Join Us</div>
+      <h2 id="admHeading" style="font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:14px;"></h2>
+      <p id="admText" style="color:var(--ink-soft); margin-bottom:26px;"></p>
+      <div class="adm-steps" id="admSteps"></div>
+    </div>
+    <div>
+      <h3 style="font-size:1.2rem; margin-bottom:6px;">Age Criteria</h3>
+      <table class="age-table">
+        <thead><tr><th>Class</th><th>Minimum Age</th></tr></thead>
+        <tbody id="ageBody"></tbody>
+      </table>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:28px;">
+        <a href="#admission-form" class="btn btn-navy">Fill Admission Form Online</a>
+        <a href="application-form.html" target="_blank" rel="noopener" id="admAppFormLink" class="btn btn-outline" style="border-color:var(--navy); color:var(--navy);">Print Application Form</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEE STRUCTURE ============ -->
+<section class="section" id="fees">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Transparent &amp; Fair</div>
+      <h2 id="feeHeading"></h2>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="age-table fee-table" id="feeTable">
+        <thead><tr id="feeHead"></tr></thead>
+        <tbody id="feeBody"></tbody>
+      </table>
+    </div>
+    <p id="feeNote" class="fee-note"></p>
+  </div>
+</section>
+
+<!-- ============ SCHOOL DOCUMENTS ============ -->
+<section class="section section-alt" id="documents">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Transparency</div>
+      <h2 id="docHeading"></h2>
+      <p id="docText" style="color:var(--ink-soft); margin-top:12px;"></p>
+    </div>
+    <div class="doc-grid" id="docGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ADMISSION FORM ============ -->
+<section class="section section-alt" id="admission-form">
+  <div class="container" style="max-width:760px;">
+    <div class="section-head" style="max-width:none; text-align:center; margin-left:auto; margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;">Apply Online</div>
+      <h2>Admission Enquiry Form</h2>
+      <p style="color:var(--ink-soft); margin-top:12px;">Fill in the details below — your enquiry is sent directly to the school office and a member of staff will get in touch with you shortly.</p>
+    </div>
+
+    <form id="admissionForm" class="adm-form" method="POST">
+      <input type="hidden" name="_subject" value="New Admission Enquiry — Asha Devi Trilokchand Senior Secondary Academy">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="form-row two">
+        <div>
+          <label>Student's Full Name *</label>
+          <input type="text" name="Student Name" required>
+        </div>
+        <div>
+          <label>Date of Birth *</label>
+          <input type="text" name="Date of Birth" placeholder="DD/MM/YYYY" required>
+        </div>
+      </div>
+
+      <div class="form-row two">
+        <div>
+          <label>Class Applying For *</label>
+          <select name="Class Applying For" required>
+            <option value="">Select Class</option>
+            <option>Nursery</option><option>LKG</option><option>UKG</option>
+            <option>Class I</option><option>Class II</option><option>Class III</option>
+            <option>Class IV</option><option>Class V</option><option>Class VI</option>
+            <option>Class VII</option><option>Class VIII</option><option>Class IX</option>
+            <option>Class X</option><option>Class XI</option><option>Class XII</option>
+          </select>
+        </div>
+        <div>
+          <label>Gender *</label>
+          <select name="Gender" required>
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row two">
+        <div>
+          <label>Father's Name *</label>
+          <input type="text" name="Father's Name" required>
+        </div>
+        <div>
+          <label>Mother's Name *</label>
+          <input type="text" name="Mother's Name" required>
+        </div>
+      </div>
+
+      <div class="form-row two">
+        <div>
+          <label>Parent's Contact Number *</label>
+          <input type="tel" name="Contact Number" required>
+        </div>
+        <div>
+          <label>Email Address *</label>
+          <input type="email" name="Email" required>
+        </div>
+      </div>
+
+      <label>Current Address *</label>
+      <textarea name="Address" required></textarea>
+
+      <label>Previous School Attended (if any)</label>
+      <input type="text" name="Previous School">
+
+      <label>Anything you'd like us to know?</label>
+      <textarea name="Message" placeholder="Optional message or question"></textarea>
+
+      <button type="submit" class="btn btn-gold" style="margin-top:22px; width:100%; justify-content:center;">Submit Admission Enquiry</button>
+      <p style="font-size:.78rem; color:var(--ink-soft); text-align:center; margin-top:14px;">
+        By submitting, your details are emailed directly to the school office. We never share your information with anyone else.
+      </p>
+      <p id="formStatus" style="text-align:center; margin-top:14px; font-weight:600;"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<div class="cta-band">
+  <h2>Give your child a place to grow, learn and belong.</h2>
+  <p>Admissions for Session 2026–27 are now open across all classes.</p>
+  <a href="#admissions" class="btn btn-gold">Enquire About Admission</a>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="container footer-grid">
+    <div>
+      <img src="images/school-logo.jpg" alt="School crest" id="footerLogo" style="width:56px; height:56px; object-fit:contain; margin-bottom:14px;">
+      <h4 id="footerSchoolName">School Name</h4>
+      <p id="footerAddress"></p>
+      <p style="margin-top:10px;">📞 <span id="footerPhone"></span></p>
+      <p>✉️ <span id="footerEmail"></span></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul id="footerLinks"></ul>
+    </div>
+    <div>
+      <h4>Find Us</h4>
+      <div class="map-frame"><iframe id="footerMap" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div>
+      <h4>Manage This Website</h4>
+      <p>This site's text, notices and photos can be updated any time — no coding needed.</p>
+      <a href="admin.html" class="btn btn-outline" style="margin-top:12px; border-color:var(--gold); color:var(--gold-light);">Open Content Editor →</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span id="footerCopy"></span>
+    <span>Website is free to run &amp; self-managed.</span>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+const C = SCHOOL_CONTENT;
+
+/* ---- top bar & header ---- */
+document.querySelector('#topPhone span').textContent = C.contact.phone;
+document.querySelector('#topPhone').href = 'tel:' + C.contact.phone.replace(/[^+\d]/g,'');
+document.querySelector('#topEmail span').textContent = C.contact.email;
+document.querySelector('#topEmail').href = 'mailto:' + C.contact.email;
+const socials = [['facebook','f'],['instagram','ig'],['youtube','▶']];
+document.getElementById('topSocial').innerHTML = socials.map(([key,label])=>{
+  const url = C.contact[key];
+  return url ? `<a href="${url}" target="_blank" rel="noopener">${label.toUpperCase()}</a>` : '';
+}).join('');
+
+document.getElementById('brandName').textContent = C.school.name;
+document.getElementById('brandAffil').textContent = C.school.nameLine2;
+if(C.school.logo) document.getElementById('brandLogo').src = C.school.logo;
+if(C.school.logo) document.getElementById('footerLogo').src = C.school.logo;
+document.title = C.school.name + ' ' + C.school.nameLine2;
+
+/* ---- hero ---- */
+document.getElementById('heroTagline').textContent = C.school.tagline;
+document.getElementById('heroHeading').textContent = C.hero.heading;
+document.getElementById('heroSub').textContent = C.hero.subheading;
+const b1 = document.getElementById('heroBtn1'); b1.textContent = C.hero.primaryButtonText; b1.href = C.hero.primaryButtonLink;
+const b2 = document.getElementById('heroBtn2'); b2.textContent = C.hero.secondaryButtonText; b2.href = C.hero.secondaryButtonLink;
+
+const heroSlidesEl = document.getElementById('heroSlides');
+const dotsEl = document.getElementById('heroDots');
+C.hero.slides.forEach((s,i)=>{
+  const div = document.createElement('div');
+  div.className = 'hero-slide' + (i===0?' active':'');
+  div.innerHTML = `<img src="${s.image}" alt="${s.caption||''}">`;
+  heroSlidesEl.appendChild(div);
+  const dot = document.createElement('button');
+  if(i===0) dot.className='active';
+  dot.addEventListener('click',()=>showSlide(i));
+  dotsEl.appendChild(dot);
+});
+let slideIdx = 0;
+function showSlide(i){
+  const slides = heroSlidesEl.children, dots = dotsEl.children;
+  if(!slides.length) return;
+  slides[slideIdx].classList.remove('active'); dots[slideIdx].classList.remove('active');
+  slideIdx = i % slides.length;
+  slides[slideIdx].classList.add('active'); dots[slideIdx].classList.add('active');
+}
+if(C.hero.slides.length > 1) setInterval(()=>showSlide(slideIdx+1), 5000);
+
+/* ---- notices ---- */
+const noticeItems = C.notices.map(n=>`<a href="${n.link}"><b>${n.date}</b>${n.title}</a>`);
+document.getElementById('noticeTrack').innerHTML = noticeItems.concat(noticeItems).join('');
+
+/* ---- about ---- */
+document.getElementById('aboutHeading').textContent = C.about.heading;
+document.getElementById('aboutBody').textContent = C.about.body;
+
+/* ---- leadership ---- */
+document.getElementById('leadGrid').innerHTML = C.leadership.map(l=>`
+  <div class="lead-card">
+    <div class="lead-card-top">
+      ${l.photo ? `<img class="lead-photo" src="${l.photo}" alt="${l.name}">` : ''}
+      <h4>${l.role}</h4>
+    </div>
+    <p class="msg">"${l.message}"</p>
+    <p class="name">— ${l.name}</p>
+  </div>`).join('');
+
+/* ---- mission ---- */
+document.getElementById('missionHeading').textContent = C.mission.heading;
+document.getElementById('missionQuote').textContent = C.mission.quote;
+document.getElementById('missionBody').textContent = C.mission.body;
+
+/* ---- facilities ---- */
+const ICONS = {
+  smartboard:'🖥️', book:'📚', flask:'🧪', ball:'⚽', bus:'🚌', music:'🎵'
+};
+document.getElementById('facGrid').innerHTML = C.facilities.map(f=>`
+  <div class="fac-card">
+    <div class="fac-icon">${ICONS[f.icon]||'★'}</div>
+    <h3>${f.title}</h3>
+    <p>${f.text}</p>
+  </div>`).join('');
+
+/* ---- stats with count-up ---- */
+const statsGrid = document.getElementById('statsGrid');
+statsGrid.innerHTML = C.stats.map(s=>`
+  <div class="stat"><div class="num" data-target="${s.number}">0</div><div class="lbl">${s.label}</div></div>`).join('');
+let statsAnimated = false;
+function animateStats(){
+  if(statsAnimated) return; statsAnimated = true;
+  document.querySelectorAll('.stat .num').forEach(el=>{
+    const target = parseInt(el.dataset.target,10);
+    let cur = 0; const step = Math.max(1, Math.ceil(target/60));
+    const t = setInterval(()=>{ cur += step; if(cur>=target){cur=target; clearInterval(t);} el.textContent = cur.toLocaleString(); },20);
+  });
+}
+new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) animateStats();});},{threshold:0.4}).observe(statsGrid);
+
+/* ---- gallery ---- */
+document.getElementById('galGrid').innerHTML = C.gallery.map(g=>`
+  <div class="gal-item"><img src="${g.image}" alt="${g.caption}" loading="lazy"><div class="gal-cap">${g.caption}</div></div>`).join('');
+
+/* ---- admissions ---- */
+document.getElementById('admHeading').textContent = C.admissions.heading;
+document.getElementById('admText').textContent = C.admissions.text;
+document.getElementById('admSteps').innerHTML = C.admissions.steps.map(s=>`
+  <div class="adm-step"><div class="n"></div><div>${s}</div></div>`).join('');
+document.getElementById('ageBody').innerHTML = C.admissions.ageCriteria.map(a=>`
+  <tr><td>${a.className}</td><td>${a.age}</td></tr>`).join('');
+if(C.admissions.applicationFormLink){
+  document.getElementById('admAppFormLink').href = C.admissions.applicationFormLink;
+  document.getElementById('navAppFormLink').href = C.admissions.applicationFormLink;
+}
+
+/* ---- fee structure ---- */
+document.getElementById('feeHeading').textContent = C.feeStructure.heading;
+document.getElementById('feeNote').textContent = C.feeStructure.note;
+document.getElementById('feeHead').innerHTML = C.feeStructure.columns.map(c=>`<th>${c}</th>`).join('');
+document.getElementById('feeBody').innerHTML = C.feeStructure.rows.map(r=>`
+  <tr><td>${r.className}</td><td>₹${r.registrationFee}</td><td>₹${r.tuitionFee}</td><td>₹${r.examFee}</td><td>₹${r.admissionCharges}</td><td>₹${r.yearlyFee}</td></tr>`).join('');
+
+/* ---- school documents ---- */
+document.getElementById('docHeading').textContent = C.documents.heading;
+document.getElementById('docText').textContent = C.documents.text;
+document.getElementById('docGrid').innerHTML = C.documents.items.map(d=>`
+  <div class="doc-card">
+    <div class="doc-icon">📄</div>
+    <div>
+      <h3>${d.title}</h3>
+      <div class="doc-issuer">${d.issuer}</div>
+      <div class="doc-meta">${d.meta}</div>
+      <a class="doc-link" href="${d.file}" target="_blank" rel="noopener">View / Download PDF →</a>
+    </div>
+  </div>`).join('');
+
+/* ---- admission form: send straight to the school's email via FormSubmit.co (free, no backend needed) ---- */
+const admForm = document.getElementById('admissionForm');
+admForm.action = 'https://formsubmit.co/' + C.admissions.formRecipientEmail;
+admForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const statusEl = document.getElementById('formStatus');
+  const btn = admForm.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  fetch(admForm.action, { method: 'POST', body: new FormData(admForm), headers: { 'Accept': 'application/json' } })
+    .then(res => {
+      if(res.ok){
+        statusEl.style.color = '#1a7d3a';
+        statusEl.textContent = 'Thank you! Your admission enquiry has been sent. Our office will contact you shortly.';
+        admForm.reset();
+      } else {
+        throw new Error('Request failed');
+      }
+    })
+    .catch(() => {
+      statusEl.style.color = 'var(--maroon)';
+      statusEl.textContent = "Something went wrong sending your form. Please call us directly at " + C.contact.phone + ".";
+    })
+    .finally(() => { btn.disabled = false; btn.textContent = 'Submit Admission Enquiry'; });
+});
+
+/* ---- footer ---- */
+document.getElementById('footerSchoolName').textContent = C.school.name + ' ' + C.school.nameLine2;
+document.getElementById('footerAddress').textContent = C.contact.address;
+document.getElementById('footerPhone').textContent = C.contact.phone;
+document.getElementById('footerEmail').textContent = C.contact.email;
+document.getElementById('footerMap').src = C.contact.mapEmbedUrl;
+document.getElementById('footerLinks').innerHTML = C.footer.quickLinks.map(l=>`<li><a href="${l.link}">${l.text}</a></li>`).join('');
+document.getElementById('footerCopy').textContent = `© ${new Date().getFullYear()} ${C.footer.copyrightName}. All Rights Reserved.`;
+
+/* ---- placeholder links ---- */
+document.querySelectorAll('[data-notice]').forEach(a=>{
+  a.addEventListener('click', (e)=>{ e.preventDefault(); alert(a.dataset.notice); });
+});
+
+/* ---- mobile nav ---- */
+const hamburger = document.getElementById('hamburger');
+const mainnav = document.getElementById('mainnav');
+hamburger.addEventListener('click', ()=> mainnav.classList.toggle('open'));
+document.querySelectorAll('.mainnav > ul > li').forEach(li=>{
+  const link = li.querySelector('a');
+  const dd = li.querySelector('.dropdown');
+  if(dd){
+    link.addEventListener('click', (e)=>{
+      if(window.innerWidth <= 760){ e.preventDefault(); li.classList.toggle('open'); }
+    });
+  }
+});
+</script>
+</body>
+</html>

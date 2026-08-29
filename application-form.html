@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admission Application Form — Asha Devi Trilokchand Senior Secondary Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;
+    --navy-deep:#0B152C;
+    --maroon:#7A2131;
+    --gold:#C79A3E;
+    --cream:#FBF7EE;
+    --ink:#2A2620;
+    --ink-soft:#6B6558;
+    --line:#c9bfa4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Work Sans', sans-serif; color:var(--ink); background:#e9e4d8; line-height:1.5;}
+  h1,h2,h3{font-family:'Fraunces', serif; color:var(--navy);}
+
+  .toolbar{background:var(--navy-deep); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:10;}
+  .toolbar a, .toolbar button{color:#fff; text-decoration:none; font-size:0.85rem; font-weight:600;}
+  .toolbar .btn{background:var(--gold); color:var(--navy-deep); border:none; padding:9px 18px; border-radius:3px; cursor:pointer; font-family:inherit;}
+  .toolbar .back{color:#cfd6e6;}
+
+  .page{max-width:820px; margin:26px auto 60px; background:#fff; padding:44px 50px; box-shadow:0 10px 40px rgba(0,0,0,.18); border:1px solid var(--line);}
+
+  .letterhead{display:flex; align-items:center; gap:18px; border-bottom:3px solid var(--navy); padding-bottom:16px;}
+  .letterhead img{width:66px; height:66px; object-fit:contain;}
+  .letterhead h1{font-size:1.35rem; line-height:1.2;}
+  .letterhead .sub{font-size:0.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--maroon); font-weight:700; margin-top:4px;}
+  .letterhead .addr{font-size:0.8rem; color:var(--ink-soft); margin-top:6px;}
+
+  .form-title{text-align:center; margin:22px 0 4px;}
+  .form-title h2{font-size:1.3rem; letter-spacing:.02em;}
+  .form-title p{text-align:center; font-size:0.85rem; color:var(--ink-soft); margin-top:4px;}
+
+  .photo-box{float:right; width:110px; height:130px; border:1.5px dashed var(--line); display:flex; align-items:center; justify-content:center; text-align:center; font-size:0.68rem; color:var(--ink-soft); padding:6px; margin:-6px 0 14px 18px;}
+
+  .reg-line{display:flex; justify-content:space-between; font-size:0.85rem; margin:18px 0 10px; padding:10px 14px; background:var(--cream); border-left:3px solid var(--gold);}
+
+  fieldset{border:1px solid var(--line); border-radius:4px; padding:16px 18px 8px; margin-top:20px;}
+  legend{font-family:'Fraunces',serif; font-weight:600; color:var(--navy); font-size:0.95rem; padding:0 8px;}
+
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:0 22px;}
+  .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 22px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:0.78rem; font-weight:600; color:var(--navy); margin-bottom:5px;}
+  .fill-line{border:none; border-bottom:1.2px solid var(--ink); width:100%; padding:4px 2px; font-size:0.9rem; font-family:inherit; background:transparent;}
+  .fill-line:focus{outline:none; border-bottom-color:var(--maroon);}
+
+  .checklist{list-style:none; font-size:0.85rem; margin-top:6px; columns:2; column-gap:24px;}
+  .checklist li{display:flex; align-items:center; gap:8px; margin-bottom:9px; break-inside:avoid;}
+  .checklist .box{width:15px; height:15px; border:1.4px solid var(--ink); flex-shrink:0; display:inline-block;}
+
+  .declaration{font-size:0.82rem; color:var(--ink-soft); margin-top:22px; line-height:1.7; border-top:1px solid var(--line); padding-top:16px;}
+
+  .sign-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; margin-top:50px;}
+  .sign-row div{border-top:1.2px solid var(--ink); padding-top:6px; font-size:0.78rem; text-align:center; color:var(--ink-soft);}
+
+  .office-use{margin-top:34px; border:1.5px solid var(--navy); border-radius:4px; padding:16px 18px;}
+  .office-use h3{font-size:0.9rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px;}
+  .office-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; font-size:0.85rem;}
+  .office-grid .field label{color:var(--ink-soft); font-weight:600;}
+
+  .note{font-size:0.75rem; color:var(--ink-soft); text-align:center; margin-top:26px;}
+
+  @media (max-width:640px){
+    .page{padding:26px 20px;}
+    .row, .row3, .office-grid{grid-template-columns:1fr;}
+    .sign-row{grid-template-columns:1fr; gap:36px;}
+    .checklist{columns:1;}
+    .photo-box{float:none; margin:0 0 16px;}
+  }
+
+  @media print{
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .page{box-shadow:none; border:none; margin:0; padding:14px 6px; max-width:100%;}
+    fieldset{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="back" href="index.html">← Back to Website</a>
+  <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+</div>
+
+<div class="page">
+
+  <div class="letterhead">
+    <img src="images/school-logo.jpg" alt="School crest">
+    <div>
+      <h1>Asha Devi Trilokchand Senior Secondary Academy</h1>
+      <div class="sub">Harganpur, Nagina, Bijnor, Uttar Pradesh</div>
+      <div class="addr">Vill. Harganpur, Nagina to Raipur Road, Nagina, Bijnor – 246762 &nbsp;|&nbsp; Phone: +91-983788-2797 &nbsp;|&nbsp; Email: brajpalsingh0107@gmail.com</div>
+    </div>
+  </div>
+
+  <div class="form-title">
+    <h2>ADMISSION APPLICATION FORM — SESSION 2026–27</h2>
+    <p>(To be filled in the applicant's / parent's own handwriting in BLOCK LETTERS)</p>
+  </div>
+
+  <div class="photo-box">Affix recent passport size photograph</div>
+
+  <div class="reg-line">
+    <span><strong>Application No.:</strong> ______________</span>
+    <span><strong>Date:</strong> ______________</span>
+    <span><strong>Class Applied For:</strong> ______________</span>
+  </div>
+
+  <fieldset>
+    <legend>Student Details</legend>
+    <div class="field"><label>Student's Full Name</label><input class="fill-line" type="text"></div>
+    <div class="row">
+      <div class="field"><label>Date of Birth (DD/MM/YYYY)</label><input class="fill-line" type="text"></div>
+      <div class="field"><label>Gender</label><input class="fill-line" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Category (General / OBC / SC / ST / Other)</label><input class="fill-line" type="text"></div>
+      <div class="field"><label>Blood Group (if known)</label><input class="fill-line" type="text"></div>
+    </div>
+    <div class="field"><label>Aadhaar Number</label><input class="fill-line" type="text"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Parent / Guardian Details</legend>
+    <div class="row">
+      <div class="field"><label>Father's Name</label><input class="fill-line" type="text"></div>
+      <div class="field"><label>Father's Occupation</label><input class="fill-line" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Mother's Name</label><input class="fill-line" type="text"></div>
+      <div class="field"><label>Mother's Occupation</label><input class="fill-line" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Contact Number</label><input class="fill-line" type="text"></div>
+      <div class="field"><label>Email Address</label><input class="fill-line" type="text"></div>
+    </div>
+    <div class="field"><label>Residential Address</label><input class="fill-line" type="text"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Previous School Details (if any)</legend>
+    <div class="row">
+      <div class="field"><label>Name of Previous School</label><input class="fill-line" type="text"></div>
+      <div class="field"><label>Class Last Studied</label><input class="fill-line" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Transfer Certificate No.</label><input class="fill-line" type="text"></div>
+      <div class="field"><label>TC Date</label><input class="fill-line" type="text"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Documents Attached (tick as applicable)</legend>
+    <ul class="checklist">
+      <li><span class="box"></span> Birth Certificate</li>
+      <li><span class="box"></span> Transfer Certificate</li>
+      <li><span class="box"></span> Aadhaar Card (Student &amp; Parent)</li>
+      <li><span class="box"></span> Passport Size Photographs (4)</li>
+      <li><span class="box"></span> Previous Year's Marksheet / Report Card</li>
+      <li><span class="box"></span> Caste / Category Certificate (if applicable)</li>
+    </ul>
+  </fieldset>
+
+  <div class="declaration">
+    <strong>Declaration:</strong> I hereby declare that the information given above is true and correct to the best of my knowledge. I agree to abide by the rules and regulations of Asha Devi Trilokchand Senior Secondary Academy, and understand that the admission will be confirmed only after verification of original documents and payment of the applicable fees.
+  </div>
+
+  <div class="sign-row">
+    <div>Student's Signature</div>
+    <div>Parent's / Guardian's Signature</div>
+    <div>Date</div>
+  </div>
+
+  <div class="office-use">
+    <h3>For Office Use Only</h3>
+    <div class="office-grid">
+      <div class="field"><label>Registration No. Allotted</label></div>
+      <div class="field"><label>Class &amp; Section Allotted</label></div>
+      <div class="field"><label>Registration Fee Paid — Receipt No.</label></div>
+      <div class="field"><label>Admission Charges Paid — Receipt No.</label></div>
+      <div class="field"><label>Verified By</label></div>
+      <div class="field"><label>Approved By (Principal / Director)</label></div>
+    </div>
+  </div>
+
+  <p class="note">Please refer to the Fee Structure and Age Criteria published on the school website before submitting this form. This form, once printed and filled, should be submitted at the school office along with the required documents.</p>
+
+</div>
+
+</body>
+</html>
